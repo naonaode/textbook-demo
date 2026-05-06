@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教材电子化 Demo — 人教版七年级数学上册</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+:root{
+  --blue:#1a6fb5;
+  --blue-light:#d6eaf8;
+  --blue-bg:#eaf3fa;
+  --green:#27ae60;
+  --green-bg:#e8f8f0;
+  --orange:#e67e22;
+  --orange-bg:#fef5e7;
+  --red:#c0392b;
+  --text:#1a1a1a;
+  --text-light:#555;
+  --bg:#f0f0f0;
+  --page:#fff;
+  --border:#d5d5d5;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Noto Serif SC','Songti SC','SimSun',serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:2;
+  font-size:16px;
+}
+
+/* === PAGE === */
+.page{
+  max-width:780px;
+  margin:0 auto;
+  background:var(--page);
+  min-height:100vh;
+  box-shadow:0 0 30px rgba(0,0,0,.1);
+}
+
+/* === CHAPTER HEADER === */
+.chapter-header{
+  background:linear-gradient(135deg,#1565c0,#1e88e5);
+  color:#fff;
+  padding:36px 32px 28px;
+}
+.chapter-header .ch-num{
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;
+  letter-spacing:3px;
+  opacity:.7;
+  margin-bottom:6px;
+}
+.chapter-header h1{
+  font-size:26px;
+  font-weight:700;
+  line-height:1.4;
+}
+.chapter-header .ch-sub{
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;
+  opacity:.75;
+  margin-top:4px;
+}
+
+/* === CONTENT === */
+.content{padding:28px 32px 40px}
+
+/* === SECTION TITLE === */
+.sec-title{
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:19px;
+  font-weight:700;
+  color:var(--blue);
+  margin:28px 0 14px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--blue-light);
+}
+.sec-title:first-child{margin-top:0}
+.sec-title .sec-num{
+  display:inline-block;
+  background:var(--blue);
+  color:#fff;
+  font-size:14px;
+  padding:2px 10px;
+  border-radius:4px;
+  margin-right:10px;
+  vertical-align:middle;
+}
+
+p{margin-bottom:12px;text-align:justify}
+
+/* === KEY RULE BOX (公式框) === */
+.rule-box{
+  background:#fff;
+  border:2px solid var(--blue);
+  border-radius:8px;
+  padding:14px 20px;
+  margin:18px auto;
+  max-width:520px;
+  text-align:center;
+  font-size:17px;
+  box-shadow:0 2px 8px rgba(26,111,181,.1);
+}
+
+/* === KEY TEXT (蓝色加粗重点) === */
+.key{color:var(--blue);font-weight:700}
+.key-red{color:var(--red);font-weight:700}
+
+/* === 探究 BOX === */
+.explore-box{
+  background:var(--blue-bg);
+  border:1px solid #b8d4e8;
+  border-radius:10px;
+  padding:18px 22px;
+  margin:20px 0;
+  position:relative;
+}
+.explore-box::before{
+  content:'🔍 探究';
+  display:block;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  color:var(--blue);
+  margin-bottom:8px;
+  padding-bottom:6px;
+  border-bottom:1px dashed #a8c8e0;
+}
+
+/* === 思考 BOX === */
+.think-box{
+  background:linear-gradient(135deg,#f0f4c3,#e8f5e9);
+  border:1px solid #c5e1a5;
+  border-radius:10px;
+  padding:18px 22px;
+  margin:20px 0;
+}
+.think-box::before{
+  content:'💡 思考';
+  display:block;
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  color:#558b2f;
+  margin-bottom:8px;
+  padding-bottom:6px;
+  border-bottom:1px dashed #aed581;
+}
+
+/* === SPEECH BUBBLE (对话泡泡) === */
+.bubble{
+  float:right;
+  width:180px;
+  margin:0 0 12px 20px;
+  background:#e3f2fd;
+  border:1.5px solid #90caf9;
+  border-radius:16px;
+  padding:14px 16px;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;
+  line-height:1.7;
+  color:#1565c0;
+  position:relative;
+}
+.bubble::after{
+  content:'';
+  position:absolute;
+  bottom:-10px;
+  left:30px;
+  width:0;height:0;
+  border-left:8px solid transparent;
+  border-right:8px solid transparent;
+  border-top:10px solid #90caf9;
+}
+
+/* === STICKY NOTE (便签) === */
+.sticky{
+  float:right;
+  width:180px;
+  margin:0 0 12px 20px;
+  background:linear-gradient(135deg,#fff9c4,#fff176);
+  border:1px solid #f0d27a;
+  border-radius:4px;
+  padding:14px 16px;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;
+  line-height:1.7;
+  color:#6d4c00;
+  box-shadow:2px 3px 8px rgba(0,0,0,.1);
+  transform:rotate(1deg);
+}
+
+/* === EXAMPLE === */
+.example{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin:22px 0;
+  overflow:hidden;
+}
+.example-head{
+  background:var(--blue);
+  color:#fff;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  padding:8px 18px;
+}
+.example-body{padding:18px 20px}
+.solution{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--border);
+}
+.solution-label{
+  font-family:'Noto Sans SC',sans-serif;
+  font-weight:700;
+  color:var(--red);
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+/* === EXERCISE (练习) === */
+.exercise-box{
+  border:1.5px dashed #42a5f5;
+  border-radius:10px;
+  padding:18px 22px;
+  margin:22px 0;
+  position:relative;
+}
+.exercise-tag{
+  position:absolute;
+  top:-12px;
+  left:20px;
+  background:linear-gradient(135deg,#42a5f5,#1e88e5);
+  color:#fff;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  padding:3px 16px;
+  border-radius:20px;
+}
+.exercise-box ol{padding-left:22px;margin-top:6px}
+.exercise-box li{margin-bottom:8px}
+
+/* === HOMEWORK (习题) === */
+.homework{
+  background:#f5f5f5;
+  border-radius:8px;
+  padding:22px;
+  margin:26px 0;
+}
+.homework-header{
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--blue);
+  padding:6px 14px;
+  background:var(--blue-light);
+  border-radius:6px;
+  display:inline-block;
+  margin-bottom:14px;
+}
+.homework h4{
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:15px;
+  color:var(--text);
+  margin:14px 0 8px;
+}
+.homework ol{padding-left:22px}
+.homework li{margin-bottom:10px}
+
+/* === EQUATION STEPS === */
+.eq-steps{
+  padding-left:60px;
+  margin:10px 0;
+}
+.eq-steps p{
+  margin-bottom:2px;
+  text-indent:0;
+}
+
+/* === FOOTER === */
+.page-footer{
+  border-top:1px solid #e0e0e0;
+  padding:14px 32px;
+  display:flex;
+  justify-content:space-between;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:12px;
+  color:#999;
+}
+
+/* === CLEARFIX === */
+.clearfix::after{content:'';display:table;clear:both}
+
+/* === DEMO BADGE === */
+.demo-badge{
+  position:fixed;
+  bottom:16px;
+  right:16px;
+  background:linear-gradient(135deg,#1565c0,#1e88e5);
+  color:#fff;
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:11px;
+  padding:10px 16px;
+  border-radius:20px;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);
+  z-index:1000;
+  line-height:1.5;
+  text-align:center;
+}
+.demo-badge strong{display:block;font-size:13px}
+
+/* === RESPONSIVE === */
+@media(max-width:600px){
+  .chapter-header{padding:24px 18px 20px}
+  .chapter-header h1{font-size:21px}
+  .content{padding:18px;font-size:15px}
+  .bubble,.sticky{float:none;width:100%;margin:14px 0}
+  .rule-box{max-width:100%}
+  .eq-steps{padding-left:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- === HEADER === -->
+  <header class="chapter-header">
+    <div class="ch-num">第一章</div>
+    <h1>1.4 有理数的乘除法</h1>
+    <div class="ch-sub">人教版 · 数学 · 七年级上册 · 第 29–34 页</div>
+  </header>
+
+  <main class="content">
+
+    <!-- ========== PAGE 29 — 1.4.1 有理数的乘法（续） ========== -->
+
+    <div class="sec-title">
+      <span class="sec-num">1.4.1</span>有理数的乘法
+    </div>
+
+    <p>要使上述规律在引入负数后仍然成立，那么你认为下面的空格应填写什么数?</p>
+
+    <p style="padding-left:2em">
+      $(-1)\times 3=$ ____，<br>
+      $(-2)\times 3=$ ____，<br>
+      $(-3)\times 3=$ ____。
+    </p>
+
+    <p>从符号和绝对值两个角度观察上述所有算式，可以归纳如下：</p>
+    <p>正数乘正数，积为正数；正数乘负数，积是负数；负数乘正数，积也是负数．积的绝对值等于各乘数绝对值的积．</p>
+
+    <!-- 思考框 -->
+    <div class="think-box">
+      <p>利用上面归纳的结论计算下面的算式，你发现有什么规律？</p>
+      <p style="padding-left:2em">
+        $(-3)\times 3=$ ____，<br>
+        $(-3)\times 2=$ ____，<br>
+        $(-3)\times 1=$ ____，<br>
+        $(-3)\times 0=$ ____。
+      </p>
+    </div>
+
+    <p>可以发现，上述算式有如下规律：随着后一乘数逐次递减 1，积逐次增加 3。</p>
+
+    <p>按照上述规律，下面的空格可以各填什么数？从中可以归纳出什么结论？</p>
+
+    <p style="padding-left:2em">
+      $(-3)\times (-1)=$ ____，<br>
+      $(-3)\times (-2)=$ ____，<br>
+      $(-3)\times (-3)=$ ____。
+    </p>
+
+    <p>可归纳出如下结论：</p>
+    <p><span class="key">负数乘负数，积为正数，乘积的绝对值等于各乘数绝对值的积。</span></p>
+
+    <p>一般地，我们有有理数乘法法则：</p>
+    <p><span class="key">两数相乘，同号得正，异号得负，并把绝对值相乘。</span></p>
+    <p><span class="key">任何数与 0 相乘，都得 0。</span></p>
+
+    <p><b>例如，</b>$(-5)\times(-3)$，………………………………… 同号两数相乘</p>
+    <p style="padding-left:4em">
+      $(-5)\times(-3) = +(\ \ )$，……………………………… 得正<br>
+      $5\times 3 = 15$，…………………………………………… 把绝对值相乘
+    </p>
+    <p><b>所以</b>&emsp;$(-5)\times(-3) = 15$.</p>
+
+    <hr style="margin:28px 0;border:none;border-top:1px solid #e0e0e0">
+
+    <!-- ========== PAGE 34 — 1.4.2 有理数的除法 ========== -->
+
+    <div class="sec-title">
+      <span class="sec-num">1.4.2</span>有理数的除法
+    </div>
+
+    <p>怎样计算 $8\div(-4)$ 呢？</p>
+
+    <p>根据除法是乘法的逆运算，就是要求一个数，使它与 $-4$ 相乘得 $8$。</p>
+
+    <p>因为&emsp;$(-2)\times(-4)=8$，</p>
+    <p>所以&emsp;$8\div(-4)=-2$. &emsp;①</p>
+
+    <div class="clearfix">
+
+      <!-- 对话泡泡 -->
+      <div class="bubble">
+        换其他数的除法进行类似讨论，是否仍有除以 $a$（$a\neq 0$）可以转化为乘 $\dfrac{1}{a}$？
+      </div>
+
+      <p>另一方面，我们有</p>
+      <p style="padding-left:4em">$8\times\left(-\dfrac{1}{4}\right) = -2$. &emsp;②</p>
+
+      <p>于是有</p>
+      <p style="padding-left:4em">$8\div(-4)=8\times\left(-\dfrac{1}{4}\right)$. &emsp;③</p>
+
+      <p>③式表明，一个数除以 $-4$ 可以转化为乘 $-\dfrac{1}{4}$ 来进行，即一个数除以 $-4$，等于乘 $-4$ 的倒数 $-\dfrac{1}{4}$。</p>
+
+    </div>
+
+    <p>与小学学过的除法一样，对于有理数除法，我们有如下法则：</p>
+
+    <p><span class="key">除以一个不等于 0 的数，等于乘这个数的倒数。</span></p>
+
+    <div class="rule-box">
+      $a\div b = a \cdot \dfrac{1}{b}\quad (b\neq 0)$
+    </div>
+
+    <div class="clearfix">
+
+      <!-- 便签 -->
+      <div class="sticky">
+        📌 这是有理数除法法则的另一种说法。
+      </div>
+
+      <p>从有理数除法法则，容易得出：</p>
+      <p><span class="key">两数相除，同号得正，异号得负，并把绝对值相除。0 除以任何一个不等于 0 的数，都得 0。</span></p>
+
+    </div>
+
+    <!-- 例题 -->
+    <div class="example">
+      <div class="example-head">📝 例 5 &emsp;计算：</div>
+      <div class="example-body">
+        <p>(1) $(-36)\div 9$；&emsp;&emsp;(2) $\left(-\dfrac{12}{25}\right)\div\left(-\dfrac{3}{5}\right)$.</p>
+
+        <div class="solution">
+          <div class="solution-label">解：</div>
+          <p>(1) $(-36)\div 9 = -(36\div 9) = -4$；</p>
+          <p>(2) $\left(-\dfrac{12}{25}\right)\div\left(-\dfrac{3}{5}\right)=\left(-\dfrac{12}{25}\right)\times\left(-\dfrac{5}{3}\right)=\dfrac{4}{5}$.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 练习 -->
+    <div class="exercise-box">
+      <span class="exercise-tag">练习</span>
+      <p style="margin-top:4px">计算：</p>
+      <ol>
+        <li>$1-4+3-0.5$；</li>
+        <li>$-2.4+3.5-4.6+3.5$；</li>
+        <li>$(-7)-(+5)+(-4)-(-10)$；</li>
+        <li>$\dfrac{3}{4}-\dfrac{7}{2}+\left(-\dfrac{1}{6}\right)-\left(-\dfrac{2}{3}\right)-1$.</li>
+      </ol>
+    </div>
+
+    <!-- 习题 -->
+    <div class="homework">
+      <div class="homework-header">习题 1.3</div>
+      <h4>复习巩固</h4>
+      <ol>
+        <li>计算：<br>
+          (1) $(-10)+(+6)$;&emsp;
+          (2) $(+12)+(-4)$;&emsp;
+          (3) $(-5)+(-7)$;
+        </li>
+        <li>计算：<br>
+          (1) $(-8)+10+2+(-1)$；<br>
+          (2) $5+(-6)+3+9+(-4)+(-7)$；
+        </li>
+        <li>计算：<br>
+          (1) $(-0.9)+(-2.7)$;&emsp;
+          (2) $\dfrac{2}{5}+\left(-\dfrac{3}{5}\right)$;
+        </li>
+        <li>计算：<br>
+          (1) $\left(-\dfrac{1}{3}\right)+\dfrac{2}{5}$;&emsp;
+          (2) $\left(-3\dfrac{1}{4}\right)+\left(-1\dfrac{1}{12}\right)$.
+        </li>
+      </ol>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <span>人教版 · 数学七年级上册 · 第一章 有理数</span>
+    <span>第 29–34 页</span>
+  </footer>
+
+</div>
+
+<div class="demo-badge">
+  <strong>教材电子化 Demo</strong>
+  HTML + KaTeX + CSS 精确排版
+</div>
+
+</body>
+</html>
